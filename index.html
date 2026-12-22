@@ -62,11 +62,12 @@ section{grid-template-columns:1fr}nav{gap:6px}nav button{font-size:13px;padding:
 .brand{font-size:20px}.brand svg{width:29px}header button{padding:9px 12px}
 }
 @media(max-width:400px){#orbit{display:none}}
+@media(min-width:981px){
+  section:not(.filtered){grid-template-columns:repeat(6,minmax(0,1fr))}
+  section:not(.filtered) .project{grid-column:span 2}
+  section:not(.filtered) .featured{grid-column:span 3}
+}
 @media(min-width:671px){
-  section:not(.filtered) .aquarium{grid-column:1/-1;display:grid;grid-template-columns:46% 1fr}
-  section:not(.filtered) .aquarium .art{width:100%;height:100%;min-height:210px}
-  section:not(.filtered) .aquarium .copy{padding:clamp(22px,3vw,40px)}
-  section:not(.filtered) .aquarium h2{font-size:clamp(34px,3vw,44px)}
   section.filtered{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
@@ -80,7 +81,7 @@ section{grid-template-columns:1fr}nav{gap:6px}nav button{font-size:13px;padding:
 <div class="hero">
 <small>Ein Projekt von Uwe Thobae</small>
 <h1>Digitales Labor<br><em>für Neugierige.</em></h1>
-<p>Was hält ein Aquarium im Gleichgewicht? Wie sieht Kants Vernunft als Würfel aus? Erkunde die Projekte aus Kunst, Wissen und Technik.</p>
+<p>Was hält ein Aquarium im Gleichgewicht? Wie sieht ein Zettelkasten als Stadt aus? Erkunde die Projekte aus Kunst, Wissen und Technik.</p>
 <svg id="orbit" viewBox="0 0 500 310" aria-hidden="true" fill="none">
 <circle cx="270" cy="150" r="127" stroke="currentColor" opacity=".3" stroke-dasharray="2 5"/>
 <circle cx="362" cy="97" r="63" fill="#ed7547"/>
@@ -90,7 +91,38 @@ section{grid-template-columns:1fr}nav{gap:6px}nav button{font-size:13px;padding:
 </div>
 <nav aria-label="Nach Bereich filtern" hidden></nav>
 <section aria-label="Projekte">
-<a class="project aquarium" href="https://aquarium.ki-kernel.de/" style="--dot:#8260cc">
+<a class="project featured" href="https://zettelstadt.ki-kernel.de/" style="--dot:#237361">
+<svg class="art" viewBox="0 0 480 216" aria-hidden="true" style="background:#c2dcd3">
+<circle cx="319" cy="74" r="52" fill="#f3b550"/>
+<path fill="#79a89a" d="M0 94Q75 57 170 101T350 95Q425 60 480 88V216H0Z"/>
+<path fill="#34766b" d="M0 116Q120 153 240 124T480 130V216H0Z"/>
+<path d="M247 116Q312 139 238 160T285 216H175Q123 186 219 156T244 116" fill="#f9dda4"/>
+<defs>
+<g id="noteHouse">
+<path fill="#17544f" d="M0 0h110v58H0Z"/>
+<path fill="#fff6da" d="M0 58V0L32-29 64 0V58Z"/>
+<path fill="currentColor" d="M32-29h46L110 0H64Z"/>
+<path stroke="#4b736b" stroke-width="3" d="M10 8h43M10 16h35M10 24h40"/>
+<path fill="#204b48" d="M24 58V43a8 8 0 0116 0v15Z"/>
+<path stroke="#ffce76" stroke-width="7" d="M77 12v13m18-13v13"/>
+<circle cy="-9" cx="32" r="5" fill="#bd582f"/>
+</g></defs>
+<use href="#noteHouse" transform="translate(193 73) scale(.73)" color="#b65436"/>
+<use href="#noteHouse" transform="translate(101 84) scale(.92)" color="#277c75"/>
+<use href="#noteHouse" transform="translate(290 95) scale(.85)" color="#26736b"/>
+<use href="#noteHouse" transform="translate(41 130)" color="#df7041"/>
+<use href="#noteHouse" transform="translate(320 124) scale(1.17)" color="#c45235"/>
+<path fill="#0b4844" d="M0 177Q48 153 82 216H0M374 216Q439 159 480 176V216Z"/>
+<path d="M90 41q9-2 14 6 4-9 14-9m9-14q7 0 11 5 5-7 12-6" fill="none" stroke="#255953" stroke-width="2.5"/>
+</svg>
+<div class="copy">
+<span class="meta">Denken &amp; Wissen</span>
+<h2>Zettelstadt</h2>
+<p>Spaziere durch einen Zettelkasten in 3D. Jeder Gedanke hat ein Haus. Folge den Verweisen ins nächste Viertel.</p>
+<div class="bottom"><span class="lock"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="7" width="12" height="8" rx="2"/><path d="M4 7V4a3 3 0 0 1 6 0v3"/></svg>Geschützt</span><svg width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16L16 4M5 4H16V15"/></svg></div>
+</div>
+</a>
+<a class="project featured aquarium" href="https://aquarium.ki-kernel.de/" style="--dot:#8260cc">
 <svg class="art" viewBox="0 0 480 216" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="background:#94d9d4">
 <circle cx="269" cy="98" r="87" fill="#d2edcf"/>
 <path d="M0 126Q88 83 230 150T480 92V216H0Z" fill="#52b0a7"/>
@@ -195,7 +227,7 @@ theme.onclick = () => {
 const projects = [...document.querySelectorAll('.project')];
 const category = card => card.querySelector('.meta').textContent.trim();
 const filters = document.querySelector('nav');
-for (const name of ['Alle', ...new Set(projects.filter(card => !card.matches('.aquarium')).concat(projects.filter(card => card.matches('.aquarium'))).map(category))]) {
+for (const name of ['Alle', ...new Set(projects.filter(card => !card.matches('.featured')).concat(projects.filter(card => card.matches('.featured'))).map(category))]) {
   const button = document.createElement('button');
   button.textContent = name;
   button.setAttribute('aria-pressed', name === 'Alle');
