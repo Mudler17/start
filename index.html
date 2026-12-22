@@ -62,6 +62,13 @@ section{grid-template-columns:1fr}nav{gap:6px}nav button{font-size:13px;padding:
 .brand{font-size:20px}.brand svg{width:29px}header button{padding:9px 12px}
 }
 @media(max-width:400px){#orbit{display:none}}
+@media(min-width:671px){
+  section:not(.filtered) .aquarium{grid-column:1/-1;display:grid;grid-template-columns:46% 1fr}
+  section:not(.filtered) .aquarium .art{width:100%;height:100%;min-height:210px}
+  section:not(.filtered) .aquarium .copy{padding:clamp(22px,3vw,40px)}
+  section:not(.filtered) .aquarium h2{font-size:clamp(34px,3vw,44px)}
+  section.filtered{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
@@ -73,7 +80,7 @@ section{grid-template-columns:1fr}nav{gap:6px}nav button{font-size:13px;padding:
 <div class="hero">
 <small>Ein Projekt von Uwe Thobae</small>
 <h1>Digitales Labor<br><em>für Neugierige.</em></h1>
-<p>Wie sieht Kants Vernunft als Würfel aus? Was hörst du vor einem Gemälde? Erkunde die Projekte und probiere es selbst aus.</p>
+<p>Was hält ein Aquarium im Gleichgewicht? Wie sieht Kants Vernunft als Würfel aus? Erkunde die Projekte aus Kunst, Wissen und Technik.</p>
 <svg id="orbit" viewBox="0 0 500 310" aria-hidden="true" fill="none">
 <circle cx="270" cy="150" r="127" stroke="currentColor" opacity=".3" stroke-dasharray="2 5"/>
 <circle cx="362" cy="97" r="63" fill="#ed7547"/>
@@ -83,6 +90,32 @@ section{grid-template-columns:1fr}nav{gap:6px}nav button{font-size:13px;padding:
 </div>
 <nav aria-label="Nach Bereich filtern" hidden></nav>
 <section aria-label="Projekte">
+<a class="project aquarium" href="https://aquarium.ki-kernel.de/" style="--dot:#8260cc">
+<svg class="art" viewBox="0 0 480 216" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="background:#94d9d4">
+<circle cx="269" cy="98" r="87" fill="#d2edcf"/>
+<path d="M0 126Q88 83 230 150T480 92V216H0Z" fill="#52b0a7"/>
+<path d="M0 170Q110 135 242 185T480 128V216H0Z" fill="#247f80"/>
+<g fill="#125459"><path d="M65 216Q9 172 14 112Q68 145 65 216Q34 89 86 41Q103 114 65 216Q80 125 142 122Q113 180 65 216M412 216Q355 181 367 122Q399 135 412 216Q386 97 453 53Q457 141 412 216Q430 151 485 142V216Z"/></g>
+<path d="M0 183Q133 232 286 184T480 196V216H0Z" fill="#103f46"/>
+<g fill="none" stroke="#faffde" stroke-width="2.5"><circle cx="345" cy="75" r="5"/><circle cx="339" cy="54" r="9"/><circle cx="355" cy="31" r="4"/></g>
+<g transform="translate(149 93)">
+<path d="M42 0L0-33Q14 0 0 32Z" fill="#cc492d"/>
+<path d="M74-22L100-50L129-24M88 25L115 47L130 21" fill="#ba432b"/>
+<path d="M35 0Q110-78 178 0Q110 78 35 0" fill="#f46b3c"/>
+<path d="M35 0H178Q110 78 35 0" fill="#f8a14b"/>
+<path d="M85-34Q63 0 85 34M128-34Q105 0 128 34" fill="none" stroke="#fff1ce" stroke-width="15"/>
+<circle cx="148" cy="-6" r="6" fill="#12363a"/>
+</g>
+<g fill="#ffdf91"><path d="M227 159q34-37 72 0l17-14v28l-17-14q-38 37-72 0M135 137q26-27 56 0l14-11v22l-14-11q-30 27-56 0"/></g>
+<circle cx="241" cy="157" r="3" fill="#143d3d"/><circle cx="147" cy="135" r="2.5" fill="#143d3d"/>
+</svg>
+<div class="copy">
+<span class="meta">Simulation &amp; Spiel</span>
+<h2>Aquarium</h2>
+<p>Füttere die Fische, schneide Pflanzen zurück und beobachte, wie sich deine Eingriffe auf die Wasserwerte auswirken.</p>
+<div class="bottom">Aquarium öffnen<svg width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16L16 4M5 4H16V15"/></svg></div>
+</div>
+</a>
 <a class="project" href="https://kant.ki-kernel.de" style="--dot:#237361">
 <svg class="art" viewBox="0 0 400 180" aria-hidden="true" style="background:#bad4c4"><circle cx="265" cy="71" r="63" fill="#f7edc9"/><g stroke="#163e37" stroke-width="1.6" stroke-linejoin="round"><path fill="#f8f6df" d="M200 14l76 39-76 39-76-39Z"/><path fill="#408574" d="M200 92v78l-76-39V53Z"/><path fill="#143f39" d="M200 92v78l76-39V53Z"/><path fill="none" d="M149 40l76 39v78M175 27l76 39v78M251 40l-76 39v78M225 27l-76 39v78M124 79l76 39 76-39M124 105l76 39 76-39" stroke="#173c36"/><path stroke="#bad4c4" fill="none" d="M200 118l76-39M200 144l76-39M225 79v78M251 66v78"/></g></svg>
 <div class="copy">
@@ -114,8 +147,8 @@ section{grid-template-columns:1fr}nav{gap:6px}nav button{font-size:13px;padding:
 <svg class="art" viewBox="0 0 400 180" aria-hidden="true" style="background:#abd4e0"><circle cx="253" cy="68" r="48" fill="#ffdb83"/><path d="M201 14v99h-77Q174 84 201 14M210 27v86h60Z" fill="#fff6e3"/><path d="M107 117h184l-36 25H143Z" fill="#163950"/><path d="M-20 134 q25 -17 50 0t50 0 q25 -17 50 0t50 0 q25 -17 50 0t50 0 q25 -17 50 0t50 0 q25 -17 50 0t50 0 v70H-20Z" fill="#478fa4"/><path d="M-20 148 q25 -17 50 0t50 0 q25 -17 50 0t50 0 q25 -17 50 0t50 0 q25 -17 50 0t50 0 q25 -17 50 0t50 0 v70H-20Z" fill="#28677e"/><path d="M-20 162 q25 -17 50 0t50 0 q25 -17 50 0t50 0 q25 -17 50 0t50 0 q25 -17 50 0t50 0 q25 -17 50 0t50 0 v70H-20Z" fill="#214d65"/><path d="M-20 176 q25 -17 50 0t50 0 q25 -17 50 0t50 0 q25 -17 50 0t50 0 q25 -17 50 0t50 0 q25 -17 50 0t50 0 v70H-20Z" fill="#17364c"/></svg>
 <div class="copy">
 <span class="meta">Bildung &amp; Lernen</span>
-<h2>Odysseus-Wiki</h2>
-<p>Folge Odysseus auf der Karte, lerne seine Gefährten kennen und lies nach, was in den 24 Gesängen geschieht.</p>
+<h2>Odysseus</h2>
+<p>Folge Odysseus auf der Seekarte von Troja nach Ithaka und entdecke, wie Homer die Reise in 24 Gesängen erzählt.</p>
 <div class="bottom">Projekt öffnen<svg width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16L16 4M5 4H16V15"/></svg></div>
 </div>
 </a>
@@ -162,11 +195,12 @@ theme.onclick = () => {
 const projects = [...document.querySelectorAll('.project')];
 const category = card => card.querySelector('.meta').textContent.trim();
 const filters = document.querySelector('nav');
-for (const name of ['Alle', ...new Set(projects.map(category))]) {
+for (const name of ['Alle', ...new Set(projects.filter(card => !card.matches('.aquarium')).concat(projects.filter(card => card.matches('.aquarium'))).map(category))]) {
   const button = document.createElement('button');
   button.textContent = name;
   button.setAttribute('aria-pressed', name === 'Alle');
   button.onclick = () => {
+    document.querySelector('section').classList.toggle('filtered', name !== 'Alle');
     for (const other of filters.children) other.setAttribute('aria-pressed', other === button);
     for (const card of projects) card.hidden = name !== 'Alle' && category(card) !== name;
   };
