@@ -1,482 +1,189 @@
-<!DOCTYPE html>
-<html lang="de" data-theme="dark">
+<!doctype html>
+<html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="KI-Kernel – Hub für kleine KI-Anwendungen. Ein privates, nicht-kommerzielles Hobbyprojekt ohne Tracking.">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0b0f1a">
-<title>KI-Kernel · Hub</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KI-Kernel · Digitales Experimentierlabor</title>
+<meta name="description" content="Uwe Thobaes digitales Experimentierlabor für Philosophie, Kunst, Lernen, Simulationen und praktische Werkzeuge.">
+<script>
+try { if(localStorage.getItem('ki-kernel-theme')==='dark') document.documentElement.className='dark' } catch {}
+</script>
 <style>
-  /* ===================== Design-Tokens ===================== */
-  :root{
-    /* Farben – Dunkelmodus (Standard) */
-    --bg:            #0b0f1a;
-    --bg-soft:       #10162a;
-    --surface:       rgba(255,255,255,.04);
-    --surface-2:     rgba(255,255,255,.06);
-    --border:        rgba(255,255,255,.10);
-    --border-strong: rgba(255,255,255,.18);
-    --text:          #eef2ff;
-    --text-muted:    #a5b0c9;
-    --text-faint:    #6b7691;
-    --accent:        #7c86ff;   /* Indigo   */
-    --accent-2:      #33d6c8;   /* Cyan     */
-    --accent-soft:   rgba(124,134,255,.14);
-    --glow:          rgba(124,134,255,.35);
-    --particle:      rgba(150,165,255,.55);
-    --link-line:     rgba(120,135,220,.16);
-    --shadow:        0 18px 40px -18px rgba(0,0,0,.75);
-    --radius:        18px;
-    --maxw:          1120px;
-    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Noto Sans", sans-serif;
-  }
-  :root[data-theme="light"]{
-    --bg:            #f6f7fb;
-    --bg-soft:       #eef1f8;
-    --surface:       rgba(20,28,54,.03);
-    --surface-2:     rgba(20,28,54,.05);
-    --border:        rgba(20,28,54,.10);
-    --border-strong: rgba(20,28,54,.16);
-    --text:          #131a2e;
-    --text-muted:    #4a566f;
-    --text-faint:    #7a8499;
-    --accent:        #4f57e6;
-    --accent-2:      #0fae9e;
-    --accent-soft:   rgba(79,87,230,.10);
-    --glow:          rgba(79,87,230,.22);
-    --particle:      rgba(70,86,180,.45);
-    --link-line:     rgba(70,86,180,.14);
-    --shadow:        0 16px 34px -20px rgba(30,40,80,.35);
-  }
+*{box-sizing:border-box}
+:root{--paper:#f7f6ef;--ink:#152f2b;--sub:#485e57;--rule:#ccd2c7;--card:#fffef9;--accent:#bc4527;color-scheme:light}
+.dark{--paper:#101d1c;--ink:#f7f3e7;--sub:#bacbc6;--rule:#39504d;--card:#192a28;--accent:#ff996d;color-scheme:dark}
+body{margin:auto;width:min(90%,1180px);background:var(--paper);color:var(--ink);font:16px/1.5 Arial,sans-serif}
+header,nav,footer,.brand,.meta,.bottom{display:flex;align-items:center;gap:14px}
+header,footer,.bottom{justify-content:space-between}
+header{height:80px;border-bottom:1px solid var(--rule)}
+.brand{font-size:23px;font-weight:bold;letter-spacing:-1px;gap:10px}
+.brand svg{width:36px;color:var(--accent)}
+a,button{color:inherit}
+button{cursor:pointer;background:none;font:inherit;border:1px solid var(--rule);padding:10px 17px;border-radius:30px;font-size:14px}
+button:hover{border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.hero{position:relative;padding:52px 0 42px}
+small,.meta{font: bold 11px/1.45 'Courier New',monospace;text-transform:uppercase;letter-spacing:1.55px}
+small{color:var(--accent)}
+h1,h2{font:normal clamp(48px,6.6vw,92px)/.99 Georgia,serif;letter-spacing:-.055em;margin:15px 0 19px}
+em{color:var(--accent)}
+p{color:var(--sub);margin:0}
+.hero p{max-width:49%;font-size:17px;text-wrap:pretty}
+#orbit{position:absolute;width:47%;height:100%;right:0;top:0;pointer-events:none}
+nav{flex-wrap:wrap;gap:8px;padding:17px 0 25px;border-top:1px solid var(--rule)}
+[hidden]{display:none!important}
+section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.project{background:var(--card);border-radius:14px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--rule)}
+.art{display:block;width:100%;aspect-ratio:2.25;object-fit:cover}
+.copy{display:flex;flex-direction:column;flex:1;padding:22px 23px 18px}
+.meta{color:var(--sub);letter-spacing:1px;gap:7px}
+.meta:before{content:'';border-radius:50%;width:8px;height:8px;background:var(--dot)}
+h2{font-size:clamp(28px,2.4vw,36px);margin:12px 0;letter-spacing:-.04em}
+.copy p{font-size:15px;margin-bottom:22px}
+.bottom{font-size:14px;font-weight:bold;margin-top:auto;padding-top:13px;border-top:1px solid var(--rule)}
 
-  /* ===================== Grundlayout ===================== */
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    margin:0;
-    min-height:100vh;
-    font-family:var(--font);
-    color:var(--text);
-    background:var(--bg);
-    line-height:1.55;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-    transition:background .4s ease, color .4s ease;
-  }
-  /* Farbverlauf-Hintergrund über dem Basis-BG */
-  body::before{
-    content:"";
-    position:fixed; inset:0; z-index:-2;
-    background:
-      radial-gradient(1100px 620px at 15% -8%, var(--accent-soft), transparent 60%),
-      radial-gradient(900px 560px at 108% 6%, rgba(51,214,200,.10), transparent 55%),
-      linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
-    transition:background .4s ease;
-  }
-  #particles{position:fixed; inset:0; z-index:-1; display:block; width:100%; height:100%}
-
-  a{color:inherit}
-  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 22px}
-
-  /* ===================== Kopfzeile ===================== */
-  header.site{
-    padding:30px 0 8px;
-  }
-  .topbar{display:flex; align-items:center; justify-content:space-between; gap:16px}
-  .brand{display:flex; align-items:center; gap:14px; text-decoration:none}
-  .mark{
-    width:44px; height:44px; flex:0 0 auto;
-    border-radius:13px;
-    display:grid; place-items:center;
-    background:linear-gradient(140deg, var(--accent), var(--accent-2));
-    box-shadow:0 8px 22px -8px var(--glow);
-  }
-  .mark svg{width:26px; height:26px; display:block}
-  .brand-name{font-size:1.45rem; font-weight:800; letter-spacing:-.02em; margin:0}
-  .brand-name span{color:var(--accent)}
-
-  .toggle{
-    display:inline-flex; align-items:center; gap:8px;
-    border:1px solid var(--border); background:var(--surface);
-    color:var(--text-muted);
-    border-radius:999px; padding:9px 14px;
-    font-size:.86rem; font-weight:600; cursor:pointer;
-    transition:border-color .2s, color .2s, background .2s, transform .1s;
-  }
-  .toggle:hover{border-color:var(--border-strong); color:var(--text)}
-  .toggle:active{transform:scale(.97)}
-  .toggle svg{width:17px; height:17px}
-  .toggle .ic-sun{display:none}
-  :root[data-theme="light"] .toggle .ic-sun{display:block}
-  :root[data-theme="light"] .toggle .ic-moon{display:none}
-
-  /* ===================== Hero ===================== */
-  .hero{padding:26px 0 30px; max-width:640px}
-  .eyebrow{
-    display:inline-block; font-size:.74rem; font-weight:700; letter-spacing:.14em;
-    text-transform:uppercase; color:var(--accent);
-    padding:5px 11px; border-radius:999px; background:var(--accent-soft);
-    border:1px solid var(--border); margin-bottom:16px;
-  }
-  .hero h1{
-    font-size:clamp(1.9rem, 5.4vw, 2.9rem); line-height:1.1; letter-spacing:-.03em;
-    margin:0 0 12px; font-weight:800;
-  }
-  .hero p{font-size:1.06rem; color:var(--text-muted); margin:0}
-
-  /* ===================== Karten-Raster ===================== */
-  main{padding-bottom:12px}
-  .grid{
-    display:grid; gap:20px;
-    grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));
-    margin-top:6px;
-  }
-  .card{
-    position:relative; display:flex; flex-direction:column;
-    padding:24px 22px 20px;
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:var(--radius);
-    text-decoration:none; color:inherit;
-    overflow:hidden;
-    transition:transform .22s cubic-bezier(.2,.7,.3,1), border-color .22s, background .22s, box-shadow .22s;
-  }
-  .card::after{ /* Akzent-Leuchten oben */
-    content:""; position:absolute; inset:0 0 auto 0; height:3px;
-    background:linear-gradient(90deg, var(--accent), var(--accent-2));
-    opacity:0; transition:opacity .22s;
-  }
-  .card:hover, .card:focus-visible{
-    transform:translateY(-4px);
-    border-color:var(--border-strong);
-    background:var(--surface-2);
-    box-shadow:var(--shadow);
-    outline:none;
-  }
-  .card:hover::after, .card:focus-visible::after{opacity:1}
-  .card:focus-visible{box-shadow:0 0 0 3px var(--glow), var(--shadow)}
-
-  .card-icon{
-    width:48px; height:48px; border-radius:13px; margin-bottom:16px;
-    display:grid; place-items:center; flex:0 0 auto;
-    background:var(--accent-soft); color:var(--accent);
-    border:1px solid var(--border);
-    transition:color .22s, background .22s;
-  }
-  .card:hover .card-icon{color:var(--accent-2)}
-  .card-icon svg{width:26px; height:26px; display:block}
-
-  .card h2{font-size:1.15rem; font-weight:700; letter-spacing:-.01em; margin:0 0 8px; display:flex; align-items:center; gap:9px}
-  .card p{font-size:.94rem; color:var(--text-muted); margin:0 0 18px; flex:1 1 auto}
-
-  .badge-new{
-    font-size:.62rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
-    color:#052a26; background:var(--accent-2);
-    padding:3px 7px; border-radius:6px; line-height:1;
-  }
-  .card-cta{
-    display:inline-flex; align-items:center; gap:7px;
-    font-size:.85rem; font-weight:600; color:var(--accent);
-  }
-  .card-cta svg{width:15px; height:15px; transition:transform .22s}
-  .card:hover .card-cta svg{transform:translateX(4px)}
-  .card-host{font-size:.76rem; color:var(--text-faint); margin-top:2px}
-
-  /* ===================== Footer ===================== */
-  footer.site{
-    margin-top:52px; padding:30px 0 44px;
-    border-top:1px solid var(--border);
-  }
-  .foot-grid{display:flex; flex-wrap:wrap; gap:24px 44px; justify-content:space-between}
-  .foot-block{max-width:520px}
-  .foot-block h3{font-size:.78rem; text-transform:uppercase; letter-spacing:.12em; color:var(--text-faint); margin:0 0 8px; font-weight:700}
-  .foot-block p{font-size:.9rem; color:var(--text-muted); margin:0 0 6px}
-  .foot-block a{color:var(--accent); text-decoration:none}
-  .foot-block a:hover{text-decoration:underline}
-  .copyright{margin-top:24px; font-size:.82rem; color:var(--text-faint)}
-
-  /* ===================== Feinschliff / A11y ===================== */
-  @media (max-width:560px){
-    .hero{padding-top:18px}
-    .grid{gap:16px}
-    .card{padding:20px 18px 18px}
-  }
-  @media (prefers-reduced-motion:reduce){
-    *{transition:none !important}
-    #particles{display:none}
-  }
-  :focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+.lock{display:inline-flex;align-items:center;gap:6px;color:var(--sub);font-size:13px;font-weight:400}
+footer{align-items:flex-start;flex-wrap:wrap;margin:50px 0 32px;padding-top:24px;border-top:1px solid var(--rule);font-size:14px}
+footer p{max-width:540px}
+footer a{text-underline-offset:4px}
+@media(prefers-reduced-motion:no-preference){
+.project{transition:transform .24s,box-shadow .24s}
+.project:hover,.project:focus-visible{transform:translateY(-4px);box-shadow:0 12px 24px #172f2b20,0 0 0 1px var(--rule)}
+#spindle{transform-origin:250px 155px;animation:drift 4s ease-in-out both}
+@keyframes drift{to{transform:rotate(12deg)}}
+}
+@media(max-width:980px){section{grid-template-columns:repeat(2,minmax(0,1fr))}nav button{padding:9px 12px}}
+@media(max-width:670px){
+header{height:66px}.hero{padding:30px 0 22px}.hero p{max-width:none;font-size:16px}
+h1{font-size:clamp(37px,9vw,64px)}
+#orbit{width:32%;height:112px;top:49px;right:-3%}
+section{grid-template-columns:1fr}nav{gap:6px}nav button{font-size:13px;padding:10px}
+.brand{font-size:20px}.brand svg{width:29px}header button{padding:9px 12px}
+}
+@media(max-width:400px){#orbit{display:none}}
 </style>
 </head>
 <body>
-<canvas id="particles" aria-hidden="true"></canvas>
-
-<header class="site">
-  <div class="wrap topbar">
-    <a class="brand" href="/" aria-label="KI-Kernel Startseite">
-      <span class="mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3.2"/>
-          <circle cx="12" cy="12" r="8.4" opacity=".6"/>
-          <path d="M12 3.6v2M12 18.4v2M3.6 12h2M18.4 12h2" opacity=".9"/>
-        </svg>
-      </span>
-      <h1 class="brand-name">KI-<span>Kernel</span></h1>
-    </a>
-    <button class="toggle" id="themeToggle" type="button" aria-label="Farbschema wechseln">
-      <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M19.4 4.6l-1.7 1.7M6.3 17.7l-1.7 1.7"/></svg>
-      <span id="themeLabel">Hell</span>
-    </button>
-  </div>
+<header>
+<div class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><ellipse cx="20" cy="20" rx="8" ry="18"/><ellipse cx="20" cy="20" rx="8" ry="18" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="8" ry="18" transform="rotate(120 20 20)"/></svg>KI-Kernel</div>
+<button id="theme" hidden></button>
 </header>
-
-<div class="wrap">
-  <section class="hero">
-    <span class="eyebrow">App-Hub</span>
-    <h1>Willkommen im Hub.</h1>
-    <p>Wähle eine Anwendung, um zu starten – kleine, eigenständige KI-Werkzeuge, direkt im Browser.</p>
-  </section>
-
-  <main>
-    <div class="grid">
-
-      <!-- ============ NEU: Szenario-Lab-Pilot ============ -->
-      <a class="card" href="https://szenario-lab-pilot.ki-kernel.de">
-        <span class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 3h6M10 3v5.2L5.4 17.4A2 2 0 0 0 7.2 20.4h9.6a2 2 0 0 0 1.8-3L14 8.2V3"/>
-            <path d="M8 14h8"/>
-          </svg>
-        </span>
-        <h2>Szenario-Lab-Pilot <span class="badge-new">Neu</span></h2>
-        <p>Interaktive Szenario-Simulationen mit KI-Personas für Workshops und Organisationsentwicklung – als Pilotfassung.</p>
-        <span class="card-cta">Öffnen
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </span>
-        <span class="card-host">szenario-lab-pilot.ki-kernel.de</span>
-      </a>
-
-      <!-- ============ NEU: Bild-KI ============ -->
-      <a class="card" href="https://bild-ki.ki-kernel.de">
-        <span class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4.5" width="18" height="15" rx="2.4"/>
-            <circle cx="8.5" cy="10" r="1.6"/>
-            <path d="M3.5 17l4.8-4.4a2 2 0 0 1 2.7 0L16 17.5"/>
-            <path d="M17.5 4.2l.5 1.6 1.6.5-1.6.5-.5 1.6-.5-1.6-1.6-.5 1.6-.5z"/>
-          </svg>
-        </span>
-        <h2>Bild-KI <span class="badge-new">Neu</span></h2>
-        <p>Bilder und Kunstwerke per KI analysieren und beschreiben lassen – sicher und passwortgeschützt.</p>
-        <span class="card-cta">Öffnen
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </span>
-        <span class="card-host">bild-ki.ki-kernel.de</span>
-      </a>
-
-      <!-- ============ NEU: Kant 3D ============ -->
-      <a class="card" href="https://kant.ki-kernel.de">
-        <span class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3.5l8 4.6v7.8l-8 4.6-8-4.6V8.1z"/>
-            <path d="M4 8.1l8 4.6 8-4.6"/>
-            <path d="M12 12.7v8.3"/>
-          </svg>
-        </span>
-        <h2>Kant 3D <span class="badge-new">Neu</span></h2>
-        <p>Interaktiver 3D-Würfel zu Kants „Kritik der reinen Vernunft" – nach Depners „Kant für die Hand".</p>
-        <span class="card-cta">Öffnen
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </span>
-        <span class="card-host">kant.ki-kernel.de</span>
-      </a>
-
-      <!-- ============ Kunst-Expedition ============ -->
-      <a class="card" href="https://kunstexpedition.ki-kernel.de">
-        <span class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 13a8 8 0 0 1 16 0"/>
-            <path d="M4 13v3.2A1.8 1.8 0 0 0 5.8 18H7v-5H5.8A1.8 1.8 0 0 0 4 13z"/>
-            <path d="M20 13v3.2A1.8 1.8 0 0 1 18.2 18H17v-5h1.2A1.8 1.8 0 0 1 20 13z"/>
-          </svg>
-        </span>
-        <h2>Kunst-Expedition</h2>
-        <p>Audio-Impulse zum langsamen, bewussten Betrachten von Kunstwerken im Museum.</p>
-        <span class="card-cta">Öffnen
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </span>
-        <span class="card-host">kunstexpedition.ki-kernel.de</span>
-      </a>
-
-      <!-- ============ Odysseus-Wiki ============ -->
-      <a class="card" href="https://odysseus-wiki.ki-kernel.de">
-        <span class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 14h16l-1.5 4.2A2 2 0 0 1 16.6 19.6H7.4A2 2 0 0 1 5.5 18.2z"/>
-            <path d="M12 14V5M12 5l5 2.5M12 5L7 7.5"/>
-            <path d="M12 19.6V22"/>
-          </svg>
-        </span>
-        <h2>Odysseus-Wiki</h2>
-        <p>Offline-Enzyklopädie mit allen 24 Gesängen Homers, Charakterprofilen und interaktiver Karte der Irrfahrten.</p>
-        <span class="card-cta">Öffnen
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </span>
-        <span class="card-host">odysseus-wiki.ki-kernel.de</span>
-      </a>
-
-      <!-- ============ QR-Code Generator ============ -->
-      <a class="card" href="https://qr-code.ki-kernel.de">
-        <span class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.2"/>
-            <rect x="14" y="3.5" width="6.5" height="6.5" rx="1.2"/>
-            <rect x="3.5" y="14" width="6.5" height="6.5" rx="1.2"/>
-            <path d="M14 14h3v3M20.5 14v6.5M14 20.5h3"/>
-          </svg>
-        </span>
-        <h2>QR-Code Generator</h2>
-        <p>Erstelle schnelle, anpassbare QR-Codes für Links, Texte und Kontaktdaten. Direkt im Browser generiert.</p>
-        <span class="card-cta">Öffnen
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </span>
-        <span class="card-host">qr-code.ki-kernel.de</span>
-      </a>
-
-    </div>
-  </main>
+<main>
+<div class="hero">
+<small>Ein Projekt von Uwe Thobae</small>
+<h1>Digitales Labor<br><em>für Neugierige.</em></h1>
+<p>Wie sieht Kants Vernunft als Würfel aus? Was hörst du vor einem Gemälde? Erkunde die Projekte und probiere es selbst aus.</p>
+<svg id="orbit" viewBox="0 0 500 310" aria-hidden="true" fill="none">
+<circle cx="270" cy="150" r="127" stroke="currentColor" opacity=".3" stroke-dasharray="2 5"/>
+<circle cx="362" cy="97" r="63" fill="#ed7547"/>
+<g id="spindle" stroke="currentColor" stroke-width=".95"></g>
+<circle cx="84" cy="220" r="14" fill="#469e8a"/>
+</svg>
 </div>
-
-<footer class="site">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-block">
-        <h3>Impressum &amp; Datenschutz</h3>
-        <p>Diese Webseite ist ein rein privates, nicht-kommerzielles Hobbyprojekt.</p>
-        <p>Es werden keine Tracking-Tools (wie Google Analytics) eingesetzt.</p>
-      </div>
-      <div class="foot-block">
-        <h3>Kontakt</h3>
-        <p>Verantwortlich: Uwe Thobae</p>
-        <p>E-Mail: <a href="mailto:ki-kernel@gmail.com">ki-kernel@gmail.com</a></p>
-      </div>
-    </div>
-    <p class="copyright">© 2026 ki-kernel.de</p>
-  </div>
+<nav aria-label="Nach Bereich filtern" hidden></nav>
+<section aria-label="Projekte">
+<a class="project" href="https://kant.ki-kernel.de" style="--dot:#237361">
+<svg class="art" viewBox="0 0 400 180" aria-hidden="true" style="background:#bad4c4"><circle cx="265" cy="71" r="63" fill="#f7edc9"/><g stroke="#163e37" stroke-width="1.6" stroke-linejoin="round"><path fill="#f8f6df" d="M200 14l76 39-76 39-76-39Z"/><path fill="#408574" d="M200 92v78l-76-39V53Z"/><path fill="#143f39" d="M200 92v78l76-39V53Z"/><path fill="none" d="M149 40l76 39v78M175 27l76 39v78M251 40l-76 39v78M225 27l-76 39v78M124 79l76 39 76-39M124 105l76 39 76-39" stroke="#173c36"/><path stroke="#bad4c4" fill="none" d="M200 118l76-39M200 144l76-39M225 79v78M251 66v78"/></g></svg>
+<div class="copy">
+<span class="meta">Denken &amp; Wissen</span>
+<h2>Kant 3D</h2>
+<p>Drehe den Würfel und erkunde, wie die Begriffe in Kants „Kritik der reinen Vernunft“ zusammenhängen.</p>
+<div class="bottom">Projekt öffnen<svg width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16L16 4M5 4H16V15"/></svg></div>
+</div>
+</a>
+<a class="project" href="https://kunstexpedition.ki-kernel.de" style="--dot:#c8492c">
+<svg class="art" viewBox="0 0 400 180" aria-hidden="true" style="background:#f2b89e"><circle cx="155" cy="89" r="74" fill="#e6572e"/><path d="M185 163V77a53 53 0 0 1 106 0v86" fill="#ffeac6"/><path d="M209 163V81a29 29 0 0 1 58 0v82" fill="#242e43"/><g stroke="#242e43" stroke-width="3"><path d="M62 88v0" /><path d="M67 88v8" /><path d="M72 88v16" /><path d="M77 88v23" /><path d="M82 88v29" /><path d="M87 88v32" /><path d="M92 88v34" /><path d="M97 88v33" /><path d="M102 88v31" /><path d="M107 88v26" /><path d="M112 88v20" /><path d="M117 88v13" /><path d="M122 88v5" /><path d="M127 88v-4" /><path d="M132 88v-12" /><path d="M137 88v-19" /><path d="M142 88v-26" /><path d="M147 88v-30" /><path d="M152 88v-33" /><path d="M157 88v-34" /><path d="M162 88v-33" /><path d="M167 88v-29" /><path d="M172 88v-24" /><path d="M177 88v-17" /><path d="M182 88v-10" /><path d="M187 88v-1" /><path d="M192 88v7" /><path d="M197 88v15" /></g><path fill="#ed9062" d="M209 163l58-33v33Z"/></svg>
+<div class="copy">
+<span class="meta">Kunst &amp; Kultur</span>
+<h2>Kunst-Expedition</h2>
+<p>Nimm dir Zeit für ein Bild im Museum. Kurze Audioimpulse lenken deinen Blick auf Details, die du leicht übersiehst.</p>
+<div class="bottom">Projekt öffnen<svg width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16L16 4M5 4H16V15"/></svg></div>
+</div>
+</a>
+<a class="project" href="https://szenario-lab-pilot.ki-kernel.de" style="--dot:#8260cc">
+<svg class="art" viewBox="0 0 400 180" aria-hidden="true" style="background:#c8c0eb"><g stroke="#30274c" fill="none" stroke-width="3"><path d="M50 147H143Q202 147 202 88T261 29H350M202 88Q202 147 261 147H320M202 88H90"/></g><circle cx="90" cy="88" r="24" fill="#fff3d4"/><circle cx="202" cy="88" r="35" fill="#6251ad"/><path d="M303 6l24 23-24 23Z" fill="#30274c"/><circle cx="320" cy="147" r="18" fill="#ec7047"/><path d="M202 68v40m-20-20h40" stroke="white" stroke-width="3"/></svg>
+<div class="copy">
+<span class="meta">Simulation &amp; Spiel</span>
+<h2>Szenario-Lab</h2>
+<p>Spiele eine Entscheidung im Team durch. KI-Figuren vertreten unterschiedliche Interessen und reagieren auf deine Vorschläge.</p>
+<div class="bottom"><span class="lock"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="7" width="12" height="8" rx="2"/><path d="M4 7V4a3 3 0 0 1 6 0v3"/></svg>Geschützt</span><svg width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16L16 4M5 4H16V15"/></svg></div>
+</div>
+</a>
+<a class="project" href="https://odysseus-wiki.ki-kernel.de" style="--dot:#307693">
+<svg class="art" viewBox="0 0 400 180" aria-hidden="true" style="background:#abd4e0"><circle cx="253" cy="68" r="48" fill="#ffdb83"/><path d="M201 14v99h-77Q174 84 201 14M210 27v86h60Z" fill="#fff6e3"/><path d="M107 117h184l-36 25H143Z" fill="#163950"/><path d="M-20 134 q25 -17 50 0t50 0 q25 -17 50 0t50 0 q25 -17 50 0t50 0 q25 -17 50 0t50 0 q25 -17 50 0t50 0 v70H-20Z" fill="#478fa4"/><path d="M-20 148 q25 -17 50 0t50 0 q25 -17 50 0t50 0 q25 -17 50 0t50 0 q25 -17 50 0t50 0 q25 -17 50 0t50 0 v70H-20Z" fill="#28677e"/><path d="M-20 162 q25 -17 50 0t50 0 q25 -17 50 0t50 0 q25 -17 50 0t50 0 q25 -17 50 0t50 0 q25 -17 50 0t50 0 v70H-20Z" fill="#214d65"/><path d="M-20 176 q25 -17 50 0t50 0 q25 -17 50 0t50 0 q25 -17 50 0t50 0 q25 -17 50 0t50 0 q25 -17 50 0t50 0 v70H-20Z" fill="#17364c"/></svg>
+<div class="copy">
+<span class="meta">Bildung &amp; Lernen</span>
+<h2>Odysseus-Wiki</h2>
+<p>Folge Odysseus auf der Karte, lerne seine Gefährten kennen und lies nach, was in den 24 Gesängen geschieht.</p>
+<div class="bottom">Projekt öffnen<svg width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16L16 4M5 4H16V15"/></svg></div>
+</div>
+</a>
+<a class="project" href="https://bild-ki.ki-kernel.de" style="--dot:#c8492c">
+<svg class="art" viewBox="0 0 400 180" aria-hidden="true" style="background:#e6ccb1"><path fill="#934431" d="M112 20h176v140H112z"/><path fill="#ffebce" d="M123 30h154v120H123z"/><circle cx="220" cy="80" r="41" fill="#e57842"/><path d="M132 140V57l75 83Z" fill="#244c46"/><circle cx="251" cy="96" r="41" fill="#fff3" stroke="#1b302f" stroke-width="7"/><path stroke="#1b302f" stroke-width="12" d="M281 126l42 42"/></svg>
+<div class="copy">
+<span class="meta">Kunst &amp; Kultur</span>
+<h2>ArtArchive AI</h2>
+<p>Lass ein Kunstwerk von der Bild-KI beschreiben und vergleiche die kunsthistorische Einordnung mit deinem eigenen Eindruck.</p>
+<div class="bottom"><span class="lock"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="7" width="12" height="8" rx="2"/><path d="M4 7V4a3 3 0 0 1 6 0v3"/></svg>Geschützt</span><svg width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16L16 4M5 4H16V15"/></svg></div>
+</div>
+</a>
+<a class="project" href="https://qr-code.ki-kernel.de" style="--dot:#b2851a">
+<svg class="art" viewBox="0 0 400 180" aria-hidden="true" style="background:#edda8e"><g fill="#203932"><path fill-rule="evenodd" d="M131 21h58v58h-58Z m12 12v34h34v-34Z"/><rect x="151" y="41" width="18" height="18"/><path fill-rule="evenodd" d="M211 21h58v58h-58Z m12 12v34h34v-34Z"/><rect x="231" y="41" width="18" height="18"/><path fill-rule="evenodd" d="M131 101h58v58h-58Z m12 12v34h34v-34Z"/><rect x="151" y="121" width="18" height="18"/><path d="M211 101h20v20h-20Zm38 0h20v38h-20Zm-38 38h38v20h-38Z"/></g><circle cx="270" cy="158" r="12" fill="#e45f34"/></svg>
+<div class="copy">
+<span class="meta">Werkzeuge</span>
+<h2>QR-Code-Generator</h2>
+<p>Verwandle einen Link, einen Text oder deine Kontaktdaten in einen QR-Code. Passe Farben, Rand und Logo an.</p>
+<div class="bottom">Projekt öffnen<svg width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16L16 4M5 4H16V15"/></svg></div>
+</div>
+</a>
+</section>
+</main>
+<footer>
+<div><strong>Impressum &amp; Datenschutz</strong>
+<p>Privates, nicht kommerzielles Projekt von Uwe Thobae. Diese Startseite verwendet kein Tracking. Sie speichert die Farbwahl lokal im Browser.</p></div>
+<a href="mailto:ki-kernel@gmail.com">ki-kernel@gmail.com</a>
 </footer>
-
 <script>
-(function(){
-  "use strict";
+const root = document.documentElement;
+const theme = document.querySelector('#theme');
+function themeLabel(){
+  theme.textContent = root.classList.contains('dark') ? 'Hellmodus' : 'Dunkelmodus';
+}
+themeLabel();
+theme.hidden = false;
+theme.onclick = () => {
+  const dark = root.classList.toggle('dark');
+  themeLabel();
+  try { localStorage.setItem('ki-kernel-theme', dark ? 'dark' : 'light') } catch {}
+};
 
-  /* ---------- Farbschema (Dark/Light) mit sicherer Speicherung ---------- */
-  var root = document.documentElement;
-  var toggle = document.getElementById('themeToggle');
-  var label = document.getElementById('themeLabel');
+// Die Bereiche entstehen aus den Beschriftungen der Projektkarten.
+const projects = [...document.querySelectorAll('.project')];
+const category = card => card.querySelector('.meta').textContent.trim();
+const filters = document.querySelector('nav');
+for (const name of ['Alle', ...new Set(projects.map(category))]) {
+  const button = document.createElement('button');
+  button.textContent = name;
+  button.setAttribute('aria-pressed', name === 'Alle');
+  button.onclick = () => {
+    for (const other of filters.children) other.setAttribute('aria-pressed', other === button);
+    for (const card of projects) card.hidden = name !== 'Alle' && category(card) !== name;
+  };
+  filters.append(button);
+}
+filters.hidden = false;
 
-  function safeGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
-  function safeSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
-
-  var stored = safeGet('ki-kernel-theme');
-  if(!stored){
-    stored = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
-  }
-  applyTheme(stored);
-
-  function applyTheme(t){
-    root.setAttribute('data-theme', t);
-    if(label) label.textContent = (t === 'light') ? 'Dunkel' : 'Hell';
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if(meta) meta.setAttribute('content', t === 'light' ? '#f6f7fb' : '#0b0f1a');
-  }
-
-  toggle.addEventListener('click', function(){
-    var next = (root.getAttribute('data-theme') === 'light') ? 'dark' : 'light';
-    applyTheme(next);
-    safeSet('ki-kernel-theme', next);
-    // Partikelfarbe sofort aktualisieren
-    if(typeof refreshParticleColor === 'function') refreshParticleColor();
-  });
-
-  /* ---------- Partikel-Hintergrund (leichtgewichtig, offline) ---------- */
-  var canvas = document.getElementById('particles');
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var refreshParticleColor = null;
-
-  if(canvas && canvas.getContext && !reduce){
-    var ctx = canvas.getContext('2d');
-    var W, H, DPR, dots = [], pColor = 'rgba(150,165,255,.55)', lColor = 'rgba(120,135,220,.16)';
-    var running = true;
-
-    refreshParticleColor = function(){
-      var cs = getComputedStyle(root);
-      pColor = cs.getPropertyValue('--particle').trim() || pColor;
-      lColor = cs.getPropertyValue('--link-line').trim() || lColor;
-    };
-
-    function resize(){
-      DPR = Math.min(window.devicePixelRatio || 1, 2);
-      W = canvas.clientWidth; H = canvas.clientHeight;
-      canvas.width = Math.floor(W * DPR);
-      canvas.height = Math.floor(H * DPR);
-      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      var target = Math.round(Math.min(80, Math.max(26, (W * H) / 22000)));
-      dots = [];
-      for(var i=0;i<target;i++){
-        dots.push({
-          x: Math.random()*W, y: Math.random()*H,
-          vx: (Math.random()-.5)*0.28, vy: (Math.random()-.5)*0.28,
-          r: Math.random()*1.6 + 0.7
-        });
-      }
-    }
-
-    function step(){
-      if(!running){ return; }
-      ctx.clearRect(0,0,W,H);
-      for(var i=0;i<dots.length;i++){
-        var d = dots[i];
-        d.x += d.vx; d.y += d.vy;
-        if(d.x < -20) d.x = W+20; else if(d.x > W+20) d.x = -20;
-        if(d.y < -20) d.y = H+20; else if(d.y > H+20) d.y = -20;
-        ctx.beginPath();
-        ctx.arc(d.x, d.y, d.r, 0, Math.PI*2);
-        ctx.fillStyle = pColor;
-        ctx.fill();
-      }
-      // Verbindungslinien
-      for(var a=0;a<dots.length;a++){
-        for(var b=a+1;b<dots.length;b++){
-          var dx = dots[a].x - dots[b].x, dy = dots[a].y - dots[b].y;
-          var dist2 = dx*dx + dy*dy;
-          if(dist2 < 14400){ // 120px
-            ctx.beginPath();
-            ctx.moveTo(dots[a].x, dots[a].y);
-            ctx.lineTo(dots[b].x, dots[b].y);
-            ctx.strokeStyle = lColor;
-            ctx.globalAlpha = 1 - dist2/14400;
-            ctx.stroke();
-            ctx.globalAlpha = 1;
-          }
-        }
-      }
-      requestAnimationFrame(step);
-    }
-
-    var rt;
-    window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(resize, 160); });
-    document.addEventListener('visibilitychange', function(){
-      running = !document.hidden;
-      if(running) requestAnimationFrame(step);
-    });
-
-    refreshParticleColor();
-    resize();
-    requestAnimationFrame(step);
-  }
-})();
+const spindle = document.querySelector('#spindle');
+for(let i=0;i<46;i++){
+  const ring = document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+  ring.setAttribute('cx',250);
+  ring.setAttribute('cy',155);
+  ring.setAttribute('rx',194-i*1.6);
+  ring.setAttribute('ry',49+i*.9);
+  ring.setAttribute('transform','rotate(' + (-27+i*1.6) + ' 250 155)');
+  spindle.append(ring);
+}
 </script>
 </body>
 </html>
