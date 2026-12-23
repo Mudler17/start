@@ -62,11 +62,6 @@ section{grid-template-columns:1fr}nav{gap:6px}nav button{font-size:13px;padding:
 .brand{font-size:20px}.brand svg{width:29px}header button{padding:9px 12px}
 }
 @media(max-width:400px){#orbit{display:none}}
-@media(min-width:981px){
-  section:not(.filtered){grid-template-columns:repeat(6,minmax(0,1fr))}
-  section:not(.filtered) .project{grid-column:span 2}
-  section:not(.filtered) .featured{grid-column:span 3}
-}
 @media(min-width:671px){
   section.filtered{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -91,6 +86,25 @@ section{grid-template-columns:1fr}nav{gap:6px}nav button{font-size:13px;padding:
 </div>
 <nav aria-label="Nach Bereich filtern" hidden></nav>
 <section aria-label="Projekte">
+<a class="project featured" href="https://neuro.ki-kernel.de/" style="--dot:#237361">
+<svg class="art" viewBox="0 0 486 216" aria-hidden="true" style="background:#c9c4ee">
+<circle cx="185" cy="106" r="92" fill="#fff1cd"/>
+<path fill="#29294f" d="M225 153C192 172 163 161 159 137C114 126 116 78 151 66C157 40 184 30 205 36C226 12 269 17 283 35C313 28 340 48 341 69C388 91 366 151 334 150Q327 184 287 168L299 198H270L248 153Z"/>
+<g fill="none" stroke="#afa3ef" stroke-width="4" stroke-linecap="round">
+<path d="M145 91Q189 59 210 103T276 117T348 121M171 62Q210 43 233 74T303 85T343 101M188 141Q185 115 158 115M223 46Q263 36 275 72M306 56Q284 59 291 86M257 97Q233 107 239 136M311 105Q287 115 310 144M280 144L290 152"/>
+</g>
+<path d="M0 108H70L89 83L115 108H166L203 71L257 125H300L339 86L361 108H398L414 80L430 108H486" fill="none" stroke="#ed6142" stroke-width="5" stroke-linejoin="round"/>
+<g fill="#ffb750" stroke="#29294f" stroke-width="4">
+<circle cx="166" cy="108" r="10"/><circle cx="203" cy="71" r="12"/><circle cx="257" cy="125" r="14"/><circle cx="300" cy="125" r="9"/><circle cx="339" cy="86" r="10"/>
+</g>
+</svg>
+<div class="copy">
+<span class="meta">Denken &amp; Wissen</span>
+<h2>Neuro-Labyrinth</h2>
+<p>Was passiert im Gehirn, wenn du dich erinnerst? Erkunde den 3D-Atlas und verfolge, wie Nervenzellen im Modell Signale weitergeben.</p>
+<div class="bottom">Projekt öffnen<svg width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16L16 4M5 4H16V15"/></svg></div>
+</div>
+</a>
 <a class="project featured" href="https://zettelstadt.ki-kernel.de/" style="--dot:#237361">
 <svg class="art" viewBox="0 0 480 216" aria-hidden="true" style="background:#c2dcd3">
 <circle cx="319" cy="74" r="52" fill="#f3b550"/>
@@ -232,7 +246,7 @@ for (const name of ['Alle', ...new Set(projects.filter(card => !card.matches('.f
   button.textContent = name;
   button.setAttribute('aria-pressed', name === 'Alle');
   button.onclick = () => {
-    document.querySelector('section').classList.toggle('filtered', name !== 'Alle');
+    document.querySelector('section').classList.toggle('filtered', name !== 'Alle' && projects.filter(card => category(card) === name).length < 3);
     for (const other of filters.children) other.setAttribute('aria-pressed', other === button);
     for (const card of projects) card.hidden = name !== 'Alle' && category(card) !== name;
   };
